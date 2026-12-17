@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-f1-valentina9473719"
+		},
+		"ls_blob_raw_connectionString": {
+			"value": ""
+		},
+		"ls_sql_dw_formula1_password": {
+			"value": ""
+		},
+		"ls_sql_dw_formula1_properties_typeProperties_server": {
+			"value": "sql-f1-valentina9473719.database.windows.net"
+		},
+		"ls_sql_dw_formula1_properties_typeProperties_database": {
+			"value": "dw_formula_1"
+		},
+		"ls_sql_dw_formula1_properties_typeProperties_userName": {
+			"value": "adminf1"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
