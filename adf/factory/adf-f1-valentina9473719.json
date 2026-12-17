@@ -1,0 +1,11 @@
+{
+	"name": "adf-f1-valentina9473719",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "brazilsouth"
+}
