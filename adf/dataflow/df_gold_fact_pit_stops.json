@@ -248,7 +248,7 @@
 				"     multiple: false,",
 				"     pickup: 'any',",
 				"     broadcast: 'auto')~> lookupDimCircuit",
-				"lookupDimCircuit derive(duration_sec = toDecimal(source1@milliseconds / 1000.0, 10, 3),",
+				"lookupDimCircuit derive(duration_sec = toDecimal(coalesce(source1@milliseconds, 0) / 1000.0, 10, 3),",
 				"          {_loaded_at} = currentTimestamp()) ~> derivedColumn1",
 				"derivedColumn1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
@@ -283,7 +283,8 @@
 				"          stop_number = stop,",
 				"          lap_number = lap,",
 				"          duration_ms = source1@milliseconds,",
-				"          {_loaded_at}",
+				"          {_loaded_at},",
+				"          duration_sec",
 				"     )) ~> sink1"
 			]
 		}
