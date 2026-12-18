@@ -1,6 +1,9 @@
 {
 	"name": "df_gold_dim_date",
 	"properties": {
+		"folder": {
+			"name": "gold"
+		},
 		"type": "MappingDataFlow",
 		"typeProperties": {
 			"sources": [
