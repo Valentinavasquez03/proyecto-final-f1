@@ -97,6 +97,9 @@
 				},
 				{
 					"name": "derivedColumn1"
+				},
+				{
+					"name": "filter1"
 				}
 			],
 			"scriptLines": [
@@ -250,7 +253,8 @@
 				"     broadcast: 'auto')~> lookupDimCircuit",
 				"lookupDimCircuit derive(duration_sec = toDecimal(coalesce(source1@milliseconds, 0) / 1000.0, 10, 3),",
 				"          {_loaded_at} = currentTimestamp()) ~> derivedColumn1",
-				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"derivedColumn1 filter(!isNull(race_sk) && !isNull(date_sk) && !isNull(driver_sk) && !isNull(constructor_sk) && !isNull(circuit_sk)) ~> filter1",
+				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          pit_stop_sk as long,",
