@@ -54,14 +54,16 @@
 				"          decade = concat(toString(toInteger(floor(year(date) / 10) * 10)), 's'),",
 				"          quarter = toInteger(ceil(month(date) / 3.0)),",
 				"          month_name = toString(date, 'MMMM'),",
-				"          day_of_week = toString(date, 'EEEE')) ~> derivedColumn1",
+				"          day_of_week = toString(date, 'EEEE'),",
+				"          date_sk = toInteger(toString(date, 'yyyyMMdd'))) ~> derivedColumn1",
 				"derivedColumn1 aggregate(groupBy(date),",
 				"     year = first(year),",
 				"          decade = first(decade),",
 				"          quarter = first(quarter),",
 				"          month = first(month),",
 				"          month_name = first(month_name),",
-				"          day_of_week = first(day_of_week)) ~> aggregate1",
+				"          day_of_week = first(day_of_week),",
+				"          date_sk = first(date_sk)) ~> aggregate1",
 				"aggregate1 filter(!isNull(date)) ~> filter1",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
@@ -90,7 +92,8 @@
 				"          quarter,",
 				"          month,",
 				"          month_name,",
-				"          day_of_week",
+				"          day_of_week,",
+				"          date_sk",
 				"     )) ~> sink1"
 			]
 		}
