@@ -24,6 +24,9 @@
 			"transformations": [
 				{
 					"name": "derivedColumn1"
+				},
+				{
+					"name": "aggregate1"
 				}
 			],
 			"scriptLines": [
@@ -66,7 +69,25 @@
 				"          rank = iif(rank == '\\\\N', toInteger(null()), toInteger(rank)),",
 				"          fastestLapSpeed = iif(fastestLapSpeed == '\\\\N', toFloat(null()), toFloat(fastestLapSpeed)),",
 				"          statusId = toInteger(statusId)) ~> derivedColumn1",
-				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"derivedColumn1 aggregate(groupBy(resultId),",
+				"     raceId = first(raceId),",
+				"          driverId = first(driverId),",
+				"          points = first(points),",
+				"          constructorId = first(constructorId),",
+				"          number = first(number),",
+				"          grid = first(grid),",
+				"          position = first(position),",
+				"          positionText = first(positionText),",
+				"          positionOrder = first(positionOrder),",
+				"          laps = first(laps),",
+				"          time = first(time),",
+				"          milliseconds = first(milliseconds),",
+				"          fastestLap = first(fastestLap),",
+				"          rank = first(rank),",
+				"          fastestLapTime = first(fastestLapTime),",
+				"          fastestLapSpeed = first(fastestLapSpeed),",
+				"          statusId = first(statusId)) ~> aggregate1",
+				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          resultId as integer,",
